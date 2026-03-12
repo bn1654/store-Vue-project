@@ -1,4 +1,13 @@
 <template>
+  <div class="messages" v-if="added">
+    <div v-if="error">
+      {{ error }}
+    </div>
+    <div v-else>
+    Успешно добавлено в корзину!
+    </div>
+  <button @click="added = !added; error=null">ОК</button>
+  </div>
   <div class="home">
     <div class="menu">
       <div class="menu-buttons">
@@ -7,11 +16,12 @@
           <button @click="goRegister">Регистрация</button>
         </template>
         <template v-else>
+          <button @click="goCart">Корзина</button>
           <button @click="logout">Выход</button>
         </template>
       </div>
-      </div>
-      </div>
+    </div>
+  </div>
 
         <h1>Каталог товаров</h1>
 
@@ -22,6 +32,7 @@
             <p class="description">{{ product.description }}</p>
             <div class="product-bottom">
               <p class="price">{{ product.price }} ₽</p>
+              <button v-if="isAuth" @click="addtoCart(product.id)">Добавить в корзину</button>
             </div>
         </div>
       </div>
@@ -29,12 +40,14 @@
 
 <script>
 
-import { getProducts } from "@/utils/api";
+import { getProducts, addToCart } from "@/utils/api";
 
 export default {
   data() {
     return {
-      products: []
+      products: [],
+      added: false,
+      error: null
     };
   },
   computed: {
@@ -42,7 +55,6 @@ export default {
       return this.$store.getters.isAuthenticated;
     },
      limitedProducts() {
-      console.log(this.products[0])
       return this.products.slice(0, 9);
     }
   },
@@ -58,6 +70,19 @@ export default {
         .then(() => {
           this.$router.push("/");
         });
+    },
+    addtoCart(id) {
+      addToCart(id)
+        .then(() => {
+          this.added = true;
+        })
+        .catch(() => {
+          this.error = "Не удалось добавить в корзину";
+          this.added = true;
+        });
+    },
+    goCart() {
+      this.$router.push("/cart");
     },
   },
   mounted() {

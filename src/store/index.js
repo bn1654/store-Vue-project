@@ -36,7 +36,7 @@ export default createStore({
           });
       });
     },
-    SIGNUP_REQUEST: (context, user) => {
+    SIGNUP_REQUEST: ({ commit }, user) => {
       return new Promise((resolve, reject) => {
         signupRequest(user)
           .then(() => {
