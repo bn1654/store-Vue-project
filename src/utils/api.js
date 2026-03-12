@@ -54,3 +54,27 @@ export const signupRequest = (user) => {
             });
     });
 };
+
+export const logoutRequest = (token) => {
+    return new Promise((resolve, reject) => {
+        fetch(`${API}/logout`, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        })
+            .then((response) => {
+                if (!response.ok) {
+                    reject();
+                    return;
+                }
+                return response.json();
+            })
+            .then(() => {
+                resolve();
+            })
+            .catch((error) => {
+                reject(error);
+            });
+    });
+};

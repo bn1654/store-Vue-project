@@ -1,5 +1,6 @@
 import { createStore } from 'vuex';
-import { loginRequest, signupRequest} from '@/utils/api';
+import { loginRequest, signupRequest, logoutRequest } from '@/utils/api';
+
 
 export default createStore({
   state: {
@@ -15,6 +16,9 @@ export default createStore({
     AUTH_ERROR: (state) => {
       state.token = '';
     },
+    LOGOUT: (state) => {
+      state.token = '';
+    }
   },
   actions: {
     AUTH_REQUEST: ({ commit }, user) => {
@@ -43,8 +47,22 @@ export default createStore({
           });
       });
     },
+    LOGOUT_REQUEST: ({ commit, state }) => {
+      return new Promise((resolve, reject) => {
+        logoutRequest(state.token)
+          .then(() => {
+            commit('LOGOUT');
+            localStorage.removeItem('myAppToken');
+            resolve();
+          })
+          .catch(() => {
+            commit('LOGOUT');
+            localStorage.removeItem('myAppToken');
+            reject();
+          });
+      });
+    },
   },
-  
   modules: {
   }
 })

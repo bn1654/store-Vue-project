@@ -6,6 +6,9 @@
           <button @click="goLogin">Авторизация</button>
           <button @click="goRegister">Регистрация</button>
         </template>
+        <template v-else>
+          <button @click="logout">Выход</button>
+        </template>
       </div>
       </div>
       </div>
@@ -32,6 +35,12 @@ export default {
     },
     goRegister() {
       this.$router.push("/register");
+    },
+    logout() {
+      this.$store.dispatch("LOGOUT_REQUEST")
+        .then(() => {
+          this.$router.push("/");
+        });
     },
   }
 }
