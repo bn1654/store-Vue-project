@@ -66,6 +66,7 @@ export default {
 .login h1 {
     text-align: center;
     margin-bottom: 25px;
+    width: 100%;
 }
 
 .login label {

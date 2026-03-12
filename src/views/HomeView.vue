@@ -1,5 +1,5 @@
 <template>
-  <div class="messages" v-if="added">
+  <div :class="{'messages-success': !error, 'messages-error': !!error}" v-if="added">
     <div v-if="error">
       {{ error }}
     </div>
@@ -100,3 +100,159 @@ export default {
   },
 }
 </script>
+
+<style>
+
+.messages-success {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px;
+  position: fixed;
+  left: 25vw;
+  top: -5px;
+  background-color: #98ff98;
+  border: 2px, solid;
+  border-color: #08b908;
+  border-bottom-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+  width: 50%;
+}
+
+.messages-success button {
+  background-color: #6cff6c;
+  border: 2px, solid;
+  border-color: #08b908;
+  border-radius: 2px;
+}
+
+.messages-success button:hover {
+  background-color: #05ed05;
+}
+
+.messages-error {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px;
+  position: fixed;
+  left: 25vw;
+  top: -5px;
+  background-color: #ff9898;
+  border: 2px, solid;
+  border-color: #b90808;
+  border-bottom-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+  width: 50%;
+}
+
+.messages-error button {
+  background-color: #ff6c6c;
+  border: 2px, solid;
+  border-color: #b90808;
+  border-radius: 2px;
+}
+
+.messages-error button:hover {
+  background-color: #ed0505;
+}
+
+.home {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.menu {
+  background-color: #90EE90;
+  width: 100%;
+  padding: 15px 0;
+}
+
+.menu-buttons {
+  width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.menu-buttons button {
+  padding: 8px 16px;
+  border: 1px solid black;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #d1effd;
+}
+
+.menu-buttons button:hover {
+  background: #73c1e3;
+}
+
+h1 {
+  width: 800px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.products {
+  width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 40px;
+}
+
+.product {
+  width: 220px;
+  height: 450px;
+  border: 1px solid black;
+  padding: 15px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+}
+
+.product-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.product h3 {
+  margin: 0 0 10px 0;
+  min-height: 40px;
+}
+
+.product .description {
+  margin: 5px 0;
+  flex-grow: 1;
+  min-height: 60px;
+}
+
+.product-bottom {
+  margin-top: auto;
+}
+
+.price {
+  font-weight: bold;
+  color: black;
+  margin: 10px 0;
+}
+
+.product button {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid black;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #d1effd;
+}
+
+.product button:hover {
+  background: #73c1e3;
+}
+</style>
