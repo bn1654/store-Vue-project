@@ -14,9 +14,22 @@
       </div>
 
         <h1>Каталог товаров</h1>
+
+        <div class="products">
+          <div class="product" v-for="product in limitedProducts" :key="product.id">
+            <img :src="`http://lifestealer86.ru/${product.image}`" class="product-image" />
+            <h3>{{ product.name }}</h3>
+            <p class="description">{{ product.description }}</p>
+            <div class="product-bottom">
+              <p class="price">{{ product.price }} ₽</p>
+            </div>
+        </div>
+      </div>
 </template>
 
 <script>
+
+import { getProducts } from "@/utils/api";
 
 export default {
   data() {
@@ -28,6 +41,10 @@ export default {
     isAuth() {
       return this.$store.getters.isAuthenticated;
     },
+     limitedProducts() {
+      console.log(this.products[0])
+      return this.products.slice(0, 9);
+    }
   },
   methods: {
     goLogin() {
@@ -42,6 +59,15 @@ export default {
           this.$router.push("/");
         });
     },
-  }
+  },
+  mounted() {
+    getProducts()
+      .then((data) => {
+        this.products = data;
+      })
+      .catch(() => {
+        this.products = [];
+      });
+  },
 }
 </script>

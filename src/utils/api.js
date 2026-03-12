@@ -78,3 +78,16 @@ export const logoutRequest = (token) => {
             });
     });
 };
+
+export const getProducts = () => {
+    return new Promise((resolve, reject) => {
+        fetch(`${API}/products`)
+            .then((response) => response.json())
+            .then((result) => {
+                resolve(result.data);
+            })
+            .catch((error) => {
+                reject(error);
+            });
+    });
+};
