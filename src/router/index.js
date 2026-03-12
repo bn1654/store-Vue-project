@@ -21,7 +21,9 @@ const routes = [
   {
     path: '/',
     name: 'home',
-    component: HomeView
+    component: function () {
+      return import('../views/HomeView.vue');
+    },
   },
   {
     path: '/login',
