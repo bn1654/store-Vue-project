@@ -24,3 +24,33 @@ export const loginRequest = (user) => {
             });
     });
 };
+
+export const signupRequest = (user) => {
+    return new Promise((resolve, reject) => {
+        fetch(`${API}/signup`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json;charset=utf-8',
+            },
+            body: JSON.stringify(user),
+        })
+            .then((response) => {
+                if (!response.ok) {
+                    return response.json().then(data => {
+                        console.log('Ошибка сервера:', response.status, data);
+                        reject(data);
+                    }).catch(() => {
+                        console.log('Статус ошибки:', response.status);
+                        reject();
+                    });
+                }
+                return response.json();
+            })
+            .then((result) => {
+                resolve(result);
+            })
+            .catch((error) => {
+                reject(error);
+            });
+    });
+};

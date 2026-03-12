@@ -1,5 +1,5 @@
 import { createStore } from 'vuex';
-import { loginRequest, signupRequest, logoutRequest } from '@/utils/api';
+import { loginRequest, signupRequest} from '@/utils/api';
 
 export default createStore({
   state: {
@@ -32,7 +32,19 @@ export default createStore({
           });
       });
     },
+    SIGNUP_REQUEST: (context, user) => {
+      return new Promise((resolve, reject) => {
+        signupRequest(user)
+          .then(() => {
+            resolve();
+          })
+          .catch(() => {
+            reject();
+          });
+      });
+    },
   },
+  
   modules: {
   }
 })

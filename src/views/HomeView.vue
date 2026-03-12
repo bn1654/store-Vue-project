@@ -4,6 +4,7 @@
       <div class="menu-buttons">
         <template v-if="!isAuth">
           <button @click="goLogin">Авторизация</button>
+          <button @click="goRegister">Регистрация</button>
         </template>
       </div>
       </div>
@@ -28,6 +29,9 @@ export default {
   methods: {
     goLogin() {
       this.$router.push("/login");
+    },
+    goRegister() {
+      this.$router.push("/register");
     },
   }
 }
