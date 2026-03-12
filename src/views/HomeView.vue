@@ -17,6 +17,7 @@
         </template>
         <template v-else>
           <button @click="goCart">Корзина</button>
+          <button @click="goOrders">Мои заказы</button>
           <button @click="logout">Выход</button>
         </template>
       </div>
@@ -83,6 +84,9 @@ export default {
     },
     goCart() {
       this.$router.push("/cart");
+    },
+    goOrders() {
+      this.$router.push("/orders");
     },
   },
   mounted() {

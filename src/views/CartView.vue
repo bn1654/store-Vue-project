@@ -37,7 +37,7 @@
 </template>
 
 <script>
-import { getCart, addToCart, removeFromCart } from "@/utils/api";
+import { getCart, addToCart, removeFromCart, createOrder } from "@/utils/api";
 
 export default {
     data() {
@@ -117,6 +117,21 @@ export default {
                 .catch(() => {
                     this.error = "Не удалось удалить товар";
                     this.added = true;
+                });
+        },
+        checkout() {
+            createOrder()
+                .then(() => {
+                    this.$router.push("/orders");
+                })
+                .catch((err) => {
+                    if (err && err.error && err.error.message) {
+                        this.error = err.error.message;
+                        this.added = true;;
+                    } else {
+                        this.error = "Не удалось оформить заказ";
+                        this.added = true;;
+                    }
                 });
         },
         goHome() {
